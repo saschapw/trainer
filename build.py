@@ -499,15 +499,11 @@ public class TrainingForegroundService extends Service {
 }
 """
 
-CAP_CONFIG_TS = """import type { CapacitorConfig } from '@capacitor/cli';
-
-const config: CapacitorConfig = {
-  appId: '__APP_ID__',
-  appName: '__APP_NAME__',
-  webDir: 'dist'
-};
-
-export default config;
+CAP_CONFIG_JSON = """{
+  "appId": "__APP_ID__",
+  "appName": "__APP_NAME__",
+  "webDir": "dist"
+}
 """
 
 PERMS_SNIPPET = """    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
@@ -548,9 +544,14 @@ def install_deps(project: Path):
 
 
 def write_config(project: Path, app_id: str, app_name: str):
-    content = CAP_CONFIG_TS.replace("__APP_ID__", app_id).replace("__APP_NAME__", app_name)
-    (project / "capacitor.config.ts").write_text(content, encoding="utf-8")
-    ok("capacitor.config.ts geschrieben")
+    # JSON statt .ts: die Capacitor-CLI braucht so keinen TypeScript-Parser (robuster).
+    content = CAP_CONFIG_JSON.replace("__APP_ID__", app_id).replace("__APP_NAME__", app_name)
+    (project / "capacitor.config.json").write_text(content, encoding="utf-8")
+    # evtl. vorhandene .ts-Config entfernen, damit sie nicht gewinnt
+    ts = project / "capacitor.config.ts"
+    if ts.exists():
+        ts.unlink()
+    ok("capacitor.config.json geschrieben")
 
 
 def write_web_sources(project: Path):
