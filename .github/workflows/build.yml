@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "17"
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
       - run: python3 build.py --apk --app-id "${{ github.event.inputs.app_id }}" --app-name "${{ github.event.inputs.app_name }}"
       - name: Release mit APK

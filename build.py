@@ -536,14 +536,15 @@ def scaffold_vite(project: Path):
 
 
 def install_deps(project: Path):
+    # Feste, zueinander passende Capacitor-6-Versionen (vermeidet Versions-Drift beim Gradle-Build).
     run([tool("npm"), "install"], cwd=project)
     run([tool("npm"), "install",
-         "@capacitor/core", "@capacitor/android",
-         "@capacitor-community/bluetooth-le",
-         "@capacitor/filesystem", "@capacitor/share",
+         "@capacitor/core@^6.0.0", "@capacitor/android@^6.0.0",
+         "@capacitor-community/bluetooth-le@^6.1.0",
+         "@capacitor/filesystem@^6.0.0", "@capacitor/share@^6.0.0",
          "xlsx@0.18.5"], cwd=project)
-    run([tool("npm"), "install", "-D", "@capacitor/cli"], cwd=project)
-    ok("Abhaengigkeiten installiert")
+    run([tool("npm"), "install", "-D", "@capacitor/cli@^6.0.0"], cwd=project)
+    ok("Abhaengigkeiten installiert (Capacitor 6)")
 
 
 def write_config(project: Path, app_id: str, app_name: str):
